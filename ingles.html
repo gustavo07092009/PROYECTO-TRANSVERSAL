@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE LENGUAJE BRIDE</title>
+<style>
+  :root {
+    --naranja: #ff6600;
+    --durazno: #ffad81;
+    --vainilla: #fff3b0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: var(--vainilla);
+    color: #333;
+    overflow-x: hidden;
+  }
+  header {
+    background: var(--durazno);
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 15px;
+  }
+  #logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+  #titulo {
+    font-size: 2rem;
+    color: var(--naranja);
+    font-weight: 700;
+  }
+
+ /* Menú desplegable */
+  #menuDropdown {
+    position: absolute;
+    top: 60px;
+    right: 13px;
+    background: var(--durazno);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 10px 15px;
+    display: none;
+    z-index: 1002;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  #menuDropdown.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; 
+  gap: 20px;
+  padding: 10px 20px;
+  background: var(--durazno);
+  position: relative;
+}
+
+#menuWrapper {
+  margin-left: auto;
+  position: relative; 
+}
+
+#btnMenu {
+  background-color: var(--naranja);
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+#btnMenu:hover {
+  background-color: var(--durazno);
+  color: #4d2600;
+}
+
+ #menuDropdown button {
+    background: none;
+    border: none;
+    color: #4d2600;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  #menuDropdown button:hover {
+    color: var(--naranja);
+  }
+
+  /* Contenedores de "pantallas" */
+  .screen {
+    display: none;
+    max-width: 900px;
+    margin: 90px auto 50px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+  .screen.active {
+    display: block;
+  }
+
+  /* Carrusel pantalla inicial */
+  .carousel {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .carousel img {
+    width: 100%;
+    height: 400px; /* o lo que desees */
+    object-fit: contain; /* muestra toda la imagen sin recortarla */
+    display: none;
+    margin: 0 auto;
+  }
+  .carousel img.active {
+    display: block;
+  }
+
+  /* Descripción inicial */
+  #descripcion {
+    margin-top: 20px;
+    background: var(--durazno);
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: #4d2600;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Botón volver en cada pantalla */
+  .btnBack {
+    background: var(--durazno);
+    color: #4d2600;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .btnBack:hover {
+    background: var(--naranja);
+    color: white;
+  }
+
+  /* Títulos de sección */
+  h2 {
+    color: var(--naranja);
+    margin-bottom: 15px;
+  }
+
+  /* Contenido multimedia espacios */
+  .contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contenido img,
+  .contenido video,
+  .contenido audio {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Texto */
+  .contenido p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Scroll para contenido largo */
+  main {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  main::-webkit-scrollbar {
+    width: 8px;
+  }
+  main::-webkit-scrollbar-thumb {
+    background-color: var(--durazno);
+    border-radius: 4px;
+  }
+
+  /* Estilo botones temáticos (para preguntas y juegos) */
+  .btnTema {
+    background-color: var(--naranja);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 5px 8px 5px 0;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+  }
+  .btnTema:hover {
+    background-color: var(--durazno);
+    color: #4d2600;
+  }
+
+  /* Zona ejercicios */
+  .ejercicios {
+    background: var(--vainilla);
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+  }
+
+  /* Pregunta y opciones */
+  .pregunta {
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .opciones button {
+    flex: 1 1 40%;
+    min-width: 100px;
+  }
+
+  /* Resultado */
+  .resultado {
+    margin-top: 15px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg id="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo niño aprendiendo">
+    <circle cx="32" cy="20" r="12" fill="#ffad81"/>
+    <path d="M16 54c0-8 16-8 16-8s16 0 16 8v4H16v-4z" fill="#ff6600"/>
+    <path d="M20 40h24v10H20z" fill="#fff3b0"/>
+    <circle cx="26" cy="18" r="2" fill="#ff6600"/>
+    <circle cx="38" cy="18" r="2" fill="#ff6600"/>
+  </svg>
+
+  <div id="titulo">THE LENGUAJE BRIDE</div>
+
+  <div id="menuWrapper">
+    <button id="btnMenu" aria-label="Abrir menú de temas">☰ Menú de Temas</button>
+    <div id="menuDropdown" class="dropdown">
+    <ul>
+      <li><button class="temaBtn" data-target="colores">Colores</button></li>
+      <li><button class="temaBtn" data-target="figuras">Figuras</button></li>
+      <li><button class="temaBtn" data-target="pronombres">Pronombres</button></li>
+      <li><button class="temaBtn" data-target="vocabulario">Vocabulario</button></li>
+      <li><button class="temaBtn" data-target="verbos">Verbos</button></li>
+      <li><button class="temaBtn" data-target="saludos">Saludos</button></li>
+      <li><button class="temaBtn" data-target="numeros">Números</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Pantalla Inicial -->
+<section id="inicio" class="screen active" aria-label="Pantalla principal">
+  <div class="carousel" aria-label="Carrusel de imágenes">
+    <img src="images/colores en ingles.jpg" alt="Colores" class="active" />
+    <img src="images/figuras en ingles.jpg" alt="Figuras" />
+    <img src="images/pronombres en ingles.jpg" alt="Pronombres" />
+    <img src="images/vocabulario en ingles.png" alt="Vocabulario" />
+    <img src="images/verbos en ingles.png" alt="Verbos" />
+    <img src="images/saludos en ingles.jpg" alt="Saludos" />
+    <img src="images/numeros en ingles.jpg" alt="Números" />
+  </div>
+
+  <div id="descripcion">
+    <p>Bienvenido a THE LENGUAJE BRIDE, tu espacio para aprender inglés de forma divertida y efectiva. Explora los temas desde el menú y mejora tus habilidades con imágenes, videos, audios y ejercicios.</p>
+  </div>
+</section>
+
+<!-- Pantallas Temas con espacio para ejercicios -->
+<section id="colores" class="screen" aria-label="Tema Colores">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Colores</h2>
+  <main class="contenido" tabindex="0">
+    <p>Aquí puedes poner la información sobre los colores en inglés.</p>
+    <img src="" alt="Espacio para imagen de colores" />
+    <video controls src="" aria-label="Video de colores"></video>
+    <audio controls src="" aria-label="Audio de colores"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre colores">
+      <h3>Ejercicios</h3>
+      <!-- Pregunta de ejemplo -->
+      <div class="pregunta" id="pregunta-colores">¿Cómo se dice "Rojo" en inglés?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'colores')">Blue</button>
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'colores')">Red</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'colores')">Green</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'colores')">Yellow</button>
+      </div>
+      <div class="resultado" id="resultado-colores" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="figuras" class="screen" aria-label="Tema Figuras">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Figuras</h2>
+  <main class="contenido" tabindex="0">
+    <p>Información sobre figuras geométricas.</p>
+    <img src="" alt="Espacio para imagen de figuras" />
+    <video controls src="" aria-label="Video de figuras"></video>
+    <audio controls src="" aria-label="Audio de figuras"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre figuras">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-figuras">¿Cuál figura tiene tres lados?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'figuras')">Triángulo</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'figuras')">Cuadrado</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'figuras')">Círculo</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'figuras')">Rectángulo</button>
+      </div>
+      <div class="resultado" id="resultado-figuras" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="pronombres" class="screen" aria-label="Tema Pronombres">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Pronombres</h2>
+  <main class="contenido" tabindex="0">
+    <p>Aprende los pronombres en inglés.</p>
+    <img src="" alt="Espacio para imagen de pronombres" />
+    <video controls src="" aria-label="Video de pronombres"></video>
+    <audio controls src="" aria-label="Audio de pronombres"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre pronombres">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-pronombres">¿Cuál es el pronombre para "ella" en inglés?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'pronombres')">He</button>
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'pronombres')">She</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'pronombres')">It</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'pronombres')">We</button>
+      </div>
+      <div class="resultado" id="resultado-pronombres" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="vocabulario" class="screen" aria-label="Tema Vocabulario">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Vocabulario</h2>
+  <main class="contenido" tabindex="0">
+    <p>Vocabulario básico y avanzado.</p>
+    <img src="" alt="Espacio para imagen de vocabulario" />
+    <video controls src="" aria-label="Video de vocabulario"></video>
+    <audio controls src="" aria-label="Audio de vocabulario"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre vocabulario">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-vocabulario">¿Cómo se dice "Casa" en inglés?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'vocabulario')">House</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'vocabulario')">Car</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'vocabulario')">Dog</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'vocabulario')">Tree</button>
+      </div>
+      <div class="resultado" id="resultado-vocabulario" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="verbos" class="screen" aria-label="Tema Verbos">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Verbos</h2>
+  <main class="contenido" tabindex="0">
+    <p>Aprende los verbos básicos en inglés.</p>
+    <img src="" alt="Espacio para imagen de verbos" />
+    <video controls src="" aria-label="Video de verbos"></video>
+    <audio controls src="" aria-label="Audio de verbos"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre verbos">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-verbos">¿Cómo se dice "Correr" en inglés?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'verbos')">Run</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'verbos')">Walk</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'verbos')">Jump</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'verbos')">Eat</button>
+      </div>
+      <div class="resultado" id="resultado-verbos" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="saludos" class="screen" aria-label="Tema Saludos">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Saludos</h2>
+  <main class="contenido" tabindex="0">
+    <p>Los saludos más comunes en inglés.</p>
+    <img src="" alt="Espacio para imagen de saludos" />
+    <video controls src="" aria-label="Video de saludos"></video>
+    <audio controls src="" aria-label="Audio de saludos"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre saludos">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-saludos">¿Cómo se dice "Hola" en inglés?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'saludos')">Hello</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'saludos')">Bye</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'saludos')">Please</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'saludos')">Thanks</button>
+      </div>
+      <div class="resultado" id="resultado-saludos" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<section id="numeros" class="screen" aria-label="Tema Números">
+  <button class="btnBack" aria-label="Volver al menú de temas">← Volver</button>
+  <h2>Números</h2>
+  <main class="contenido" tabindex="0">
+    <p>Números en inglés del 1 al 10.</p>
+    <img src="" alt="Espacio para imagen de números" />
+    <video controls src="" aria-label="Video de números"></video>
+    <audio controls src="" aria-label="Audio de números"></audio>
+
+    <div class="ejercicios" aria-label="Ejercicios sobre números">
+      <h3>Ejercicios</h3>
+      <div class="pregunta" id="pregunta-numeros">¿Cuál es el número "Five" en español?</div>
+      <div class="opciones">
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'numeros')">Cuatro</button>
+        <button class="btnTema" data-correct="true" onclick="verificarRespuesta(this, 'numeros')">Cinco</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'numeros')">Seis</button>
+        <button class="btnTema" data-correct="false" onclick="verificarRespuesta(this, 'numeros')">Siete</button>
+      </div>
+      <div class="resultado" id="resultado-numeros" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<script>
+const btnMenu = document.getElementById('btnMenu');
+const menuDropdown = document.getElementById('menuDropdown');
+const temaBtns = document.querySelectorAll('.temaBtn');
+const screens = document.querySelectorAll('.screen');
+const btnBacks = document.querySelectorAll('.btnBack');
+
+btnMenu.addEventListener('click', (e) => {
+  e.stopPropagation();
+  menuDropdown.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+  if (!menuDropdown.contains(e.target) && !btnMenu.contains(e.target)) {
+    menuDropdown.classList.remove('show');
+  }
+});
+
+temaBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-target');
+    mostrarPantalla(target);
+    menuDropdown.classList.remove('show');
+  });
+});
+
+btnBacks.forEach(btn => {
+  btn.addEventListener('click', () => {
+    mostrarPantalla('inicio'); // 🔙 siempre regresa al inicio
+  });
+});
+
+function mostrarPantalla(id) {
+  screens.forEach(screen => screen.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Carrusel automático
+const imgs = document.querySelectorAll('.carousel img');
+let i = 0;
+setInterval(() => {
+  imgs[i].classList.remove('active');
+  i = (i + 1) % imgs.length;
+  imgs[i].classList.add('active');
+}, 3000);
+</script>
+
+<script>
+// Función para verificar respuestas en ejercicios
+function verificarRespuesta(btn, tema) {
+  const esCorrecta = btn.getAttribute('data-correct') === 'true';
+  const resultado = document.getElementById(`resultado-${tema}`);
+  if (esCorrecta) {
+    resultado.textContent = '¡Correcto! 🎉';
+    resultado.style.color = 'green';
+  } else {
+    resultado.textContent = 'Inténtalo de nuevo. ❌';
+    resultado.style.color = 'red';
+  }
+}
+</script>
+</body>
+</html>
